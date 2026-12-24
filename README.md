@@ -2,11 +2,11 @@
 
 Make your coding agent plan before it builds, prove a fix with a check, trace claims to their sources, and write a README from your repository.
 
-As an AI Evaluation Engineer, I work on LLM and agent evaluation, with a focus on reliability, failure modes, and task completion. I built these skills to bring practical evaluation methods into everyday AI-assisted development, making them accessible to solo developers and vibe coders. The [research notes](RESEARCH.md) explain the thinking behind checks like running a test before and after a fix.
+As an AI Evaluation Engineer, I work on LLM and agent evaluation, with a focus on reliability, failure modes, and task completion. I built these skills to bring practical evaluation methods into everyday AI-assisted development, making them accessible to solo developers and vibe coders.
 
 <!-- TODO(user): record a 10–15 s GIF of a fresh session: prompt → agent writes PLAN.md → checklist with checks -->
 
-Four skills, four folders · Plain `SKILL.md` files · Offline README checker, Python 3.9+
+Four skills · Plain `SKILL.md` files · MIT
 
 ---
 
@@ -63,7 +63,7 @@ Verified: The new test failed before the fix and passed afterward. All 18 export
 Not verified: I couldn’t test the download button without a running app.
 ```
 
-`plan-and-build` tracks what to build next; `code-and-check` guides how to verify each change. The workflow follows published findings on test-driven self-debugging: in a 2025 study of Agentless (FSE 2025, Table 4), choosing among candidate fixes with existing tests resolved 81 of 300 issues (27%); adding tests that reproduced the reported bug brought that to 96 (32%). That experiment measured Agentless, not this skill. Details and limits are in the [research notes](RESEARCH.md).
+`plan-and-build` tracks what to build next; `code-and-check` guides how to verify each change. The workflow follows published findings on test-driven self-debugging; the skill itself is unmeasured. See the [research notes](RESEARCH.md).
 
 ## Check whether a claim is proven
 
@@ -77,7 +77,7 @@ The agent opens the original paper, dataset or benchmark, checks the venue and p
 
 > Status: preliminary. The authors measured a 2× speedup on one file with a million rows and did not test smaller files. No independent repeat was found. Supported wording: “The new exporter was twice as fast on the authors’ million-row test.”
 
-Statuses: proven, reviewed but not replicated, preliminary, mixed, refuted, opinion, unknown. A source that cannot be opened is marked unknown, not false.
+Other statuses: proven, reviewed but not replicated, mixed, refuted, opinion. A source that cannot be opened is marked unknown, not false.
 
 ## Write or audit a README from repository evidence
 
@@ -104,7 +104,7 @@ prompt → agent matches a skill by its description → reads SKILL.md
        → writes PLAN.md / edits and checks code / verifies claims / edits README
 ```
 
-Each skill is a folder with a `SKILL.md`: YAML frontmatter with `name` and `description`, then instructions. `readme-builder` also ships the checker, its tests and the evaluation cases. The skills add no tools and make no network calls themselves: they tell the agent when and how to use the tools it already has.
+Each skill is a folder with a `SKILL.md`: YAML frontmatter with `name` and `description`, then instructions.
 
 ## Install for another agent
 
@@ -120,7 +120,7 @@ cp -Ri plan-and-build code-and-check trace-and-verify readme-builder ~/.codex/sk
 
 ### Other agents
 
-Copy the folders into the agent’s skills directory. To install one skill, copy only its folder; copy the whole folder when it has supporting files, as `readme-builder` does. If a skill with the same name already exists, review it first: `cp -i` prompts before overwriting. Start a new session afterwards.
+For other agents that support `SKILL.md`, copy the folders into the agent’s skills directory — copy one folder for a single skill. If a skill with the same name already exists, review it first: `cp -i` prompts before overwriting.
 
 </details>
 
