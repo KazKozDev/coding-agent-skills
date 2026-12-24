@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: creates-mcp-readme
+expected_outcome: |
+  README.md discloses deletion and external transfer of note text before installation. It makes no unsupported license or PyPI claims.
+context:
+  scaffold_script: place-files.sh

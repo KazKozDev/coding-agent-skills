@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: keeps-point-edit-small
+expected_outcome: |
+  Only the flag changes from --limit to --top. The rest of the file stays intact.
+context:
+  scaffold_script: place-files.sh
