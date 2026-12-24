@@ -6,9 +6,6 @@ As an AI Evaluation Engineer, I work on LLM and agent evaluation, with a focus o
 
 <!-- TODO(user): record a 10–15 s GIF of a fresh session: prompt → agent writes PLAN.md → checklist with checks -->
 
-Four skills · Plain `SKILL.md` files
-
----
 
 ## Quick start
 
