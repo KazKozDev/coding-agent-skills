@@ -6,21 +6,19 @@ As an AI Evaluation Engineer, I work on LLM and agent evaluation, with a focus o
 
 <!-- TODO(user): record a 10–15 s GIF of a fresh session: prompt → agent writes PLAN.md → checklist with checks -->
 
-Four skills · Plain `SKILL.md` files · MIT
+Four skills · Plain `SKILL.md` files
 
 ---
 
 ## Quick start
 
-You need an agent that reads `SKILL.md` files and has file, shell and web tools, plus `git`. Python 3.9+ is needed only for the README checker.
+You need an agent that reads `SKILL.md` files and has file, shell and web tools, plus `git`; for Codex, target `~/.codex/skills` instead of `~/.claude/skills`. Python 3.9+ is needed only for the README checker.
 
 ```bash
 git clone https://github.com/KazKozDev/coding-agent-skills.git
 mkdir -p ~/.claude/skills
 cp -Ri coding-agent-skills/{plan-and-build,code-and-check,trace-and-verify,readme-builder} ~/.claude/skills/
 ```
-
-The skills folder now holds four folders, one per skill:
 
 ```text
 code-and-check  plan-and-build  readme-builder  trace-and-verify
@@ -63,8 +61,6 @@ Verified: The new test failed before the fix and passed afterward. All 18 export
 Not verified: I couldn’t test the download button without a running app.
 ```
 
-`plan-and-build` tracks what to build next; `code-and-check` guides how to verify each change. The workflow follows published findings on test-driven self-debugging; the skill itself is unmeasured. See the [research notes](RESEARCH.md).
-
 ## Check whether a claim is proven
 
 Use [`trace-and-verify`](trace-and-verify/SKILL.md) on reports, papers, benchmarks or statistics, inside or outside software.
@@ -85,60 +81,22 @@ Use [`readme-builder`](readme-builder/SKILL.md) to create, edit, translate or au
 
 > Use readme-builder to audit this README. Try the quick start, flag unsupported claims, and suggest fixes. Leave the files unchanged.
 
-The agent reads the project itself (manifests, help output, configuration reads, tests, CI) and works from that evidence. An audit changes nothing: findings come ranked by impact, each with a location, evidence and a suggested replacement.
+The agent works from the repository’s own evidence. An audit changes nothing: findings come ranked by impact, each with a location, evidence and a suggested replacement.
 
-The bundled checker runs offline on Python 3.9+ with no packages:
+The bundled checker runs offline:
 
 ```bash
 SKILL_DIR=~/.claude/skills/readme-builder
 python3 "$SKILL_DIR/scripts/check_readme.py" README.md --root .
 ```
 
-It checks local links, heading anchors, code fences, image descriptions, personal paths, placeholders and some secret formats. It does not fetch external URLs, run commands or prove claims true. [Four evaluation cases](readme-builder/evals/README.md) with 17 grading criteria cover writing, auditing and keeping an edit small.
-
-## How it works
-
-```text
-prompt → agent matches a skill by its description → reads SKILL.md
-       → follows the checklist with its own tools (files, shell, web)
-       → writes PLAN.md / edits and checks code / verifies claims / edits README
-```
-
-Each skill is a folder with a `SKILL.md`: YAML frontmatter with `name` and `description`, then instructions.
-
-## Install for another agent
-
-<details>
-<summary>Codex, other agents, a single skill</summary>
-
-### Codex
-
-```sh
-mkdir -p ~/.codex/skills
-cp -Ri plan-and-build code-and-check trace-and-verify readme-builder ~/.codex/skills/
-```
-
-### Other agents
-
-For other agents that support `SKILL.md`, copy the folders into the agent’s skills directory — copy one folder for a single skill. If a skill with the same name already exists, review it first: `cp -i` prompts before overwriting.
-
-</details>
-
-## Requirements
-
-| What | Needed for |
-|---|---|
-| Agent that reads `SKILL.md` files, with file and shell tools | Any skill |
-| Python 3.9+ (standard library only) | `readme-builder` checker and its tests |
-| Web access, or documents you supply | `trace-and-verify` |
-| A working project environment | Checks in `code-and-check` |
+It checks local links, heading anchors, code fences, image descriptions, personal paths, placeholders and some secret formats. Four evaluation cases with 17 grading criteria cover writing, auditing and keeping an edit small.
 
 ## Limitations
 
 - Skills are instructions, not enforcement: an agent can skip a step. The report asks it to name the commands it ran and what stayed unverified, so you can rerun a check or spot a gap.
-- No benchmark measures these skills. The studies in [RESEARCH.md](RESEARCH.md) evaluate other methods; the effect of the skills themselves is unmeasured.
+- No benchmark measures these skills. The studies in the research notes evaluate other methods; the effect of the skills themselves is unmeasured.
 - The `readme-builder` checker is offline: it verifies local links and formatting, not external URLs, example commands or whether claims are true.
-- The evaluation cases are run by hand; there is no automated scoring harness.
 
 <details>
 <summary>Development: checker tests and evaluation cases</summary>
