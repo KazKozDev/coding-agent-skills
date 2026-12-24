@@ -6,9 +6,6 @@ As an AI Evaluation Engineer, I work on LLM and agent evaluation, with a focus o
 
 <!-- TODO(user): record a 10–15 s GIF of a fresh session: prompt → agent writes PLAN.md → checklist with checks -->
 
-
-## Quick start
-
 You need an agent that reads `SKILL.md` files and has file, shell and web tools, plus `git`; for Codex, target `~/.codex/skills` instead of `~/.claude/skills`. Python 3.9+ is needed only for the README checker.
 
 ```bash
