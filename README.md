@@ -1,12 +1,8 @@
 # Agent Work Skills
 
-Four skills that help AI agents plan a project, check code, verify claims, and write a README that readers can follow. Use any one on its own.
+Four skills that help AI agents plan a project, check code, verify claims, and write a README that readers can follow.
 
-As an AI Evaluation Engineer, I work on LLM and agent evaluation, with a focus on reliability, failure modes, and task completion.
-
-I built these skills to bring practical evaluation methods into everyday AI-assisted development, making them accessible to solo developers and vibe coders.
-
-For example, a test can pass even when a CSV export is blank if it only checks that the file exists. If the user needs column names in an empty export, I check the header itself and run the test before and after the fix. The [research notes](RESEARCH.md) explain the thinking behind checks like this.
+As an AI Evaluation Engineer, I work on LLM and agent evaluation, with a focus on reliability, failure modes, and task completion. I built these skills to bring practical evaluation methods into everyday AI-assisted development, making them accessible to solo developers and vibe coders. The [research notes](RESEARCH.md) explain the thinking behind checks like running a test before and after a fix.
 
 | When you need to… | Use | What you get |
 |---|---|---|
@@ -19,7 +15,7 @@ For example, a test can pass even when a CSV export is blank if it only checks t
 
 > Use plan-and-build to design a macOS app for tracking expenses offline. Show me how the app will store data and where each part of the code will live. Stop after writing PLAN.md.
 
-You can review the design before the agent starts building. The agent maps out what each module does, how the modules talk to each other, and which files belong where. It records those decisions in `PLAN.md` at the root of your project.
+You can review the design before the agent starts building. The agent decides what each module does and which files belong where. It records those decisions in `PLAN.md` at the root of your project.
 
 Each step includes a way to check that it works. For the expense tracker, one check might be “Add an expense, close the app, and reopen it. The expense should still be there.”
 
@@ -48,9 +44,7 @@ For larger projects, you can use both coding skills together. `plan-and-build` t
 
 ### Why I built code-and-check
 
-When I’m building something on my own, I want to know what the agent actually tried before it tells me a fix works. I built this skill for solo developers and vibe coders who want that answer without having to write a test plan for every change.
-
-One habit I wanted to make easy is reproducing a bug before fixing it. If the empty CSV export already passes the agent’s test, how will you know the fix worked?
+When I’m building something on my own, I want to know what the agent actually tried before it tells me a fix works, without writing a test plan for every change. One habit I wanted to make easy is reproducing a bug before fixing it, so a passing test shows the fix worked.
 
 In a [2025 study of Agentless](https://lingming.cs.illinois.edu/publications/fse2025.pdf#page=15), researchers compared ways to choose among proposed fixes for 300 issues. Using the project’s existing tests, Agentless solved 81 issues (27%). Adding tests that reproduced the reported bugs brought that to 96 (32%).
 
