@@ -1,6 +1,6 @@
-# Agent Work Skills
+# Coding Agent Skills
 
-Four skills that help AI agents plan a project, check code, verify claims, and write a README that readers can follow.
+Four skills that help coding agents plan a project, check code, verify claims, and write a README that readers can follow.
 
 As an AI Evaluation Engineer, I work on LLM and agent evaluation, with a focus on reliability, failure modes, and task completion. I built these skills to bring practical evaluation methods into everyday AI-assisted development, making them accessible to solo developers and vibe coders. The [research notes](RESEARCH.md) explain the thinking behind checks like running a test before and after a fix.
 
