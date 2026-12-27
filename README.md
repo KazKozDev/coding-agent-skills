@@ -4,9 +4,7 @@ Make your coding agent plan before it builds, prove a fix with a check, trace cl
 
 I built these skills to bring practical methods from my work in AI evaluation to everyday development.
 
-[![Four skills in action — plan a CSV fix, run tests, check an Excel claim and document the output](assets/promo.gif)](assets/promo.mp4)
-
-[Watch the example (16s, MP4)](assets/promo.mp4)
+![Four skills in action — plan a CSV fix, run tests, check an Excel claim and document the output](assets/promo.gif)
 
 The commands below use Claude Code. For Codex, replace `~/.claude/skills` with `~/.codex/skills` throughout.
 
@@ -18,7 +16,7 @@ cp -Ri coding-agent-skills/{plan-and-build,code-and-check,trace-and-verify,readm
 
 Start a new session in your project and try one of the prompts below.
 
-## [plan-and-build](plan-and-build/SKILL.md) — Plan and build a large change
+## 1. [plan-and-build](plan-and-build/SKILL.md) — Plan and build a large change
 
 > Use plan-and-build to design a macOS app for tracking expenses offline. Show me how the app will store data and where each part of the code will live. Stop after writing PLAN.md.
 
@@ -37,7 +35,7 @@ The agent pauses after three failed approaches or before an unplanned external o
 
 **Switching agents?** Ask another agent with the skill installed to continue from `PLAN.md`. It rechecks the last completed step and resumes at the first open one.
 
-## [code-and-check](code-and-check/SKILL.md) — Fix and verify code
+## 2. [code-and-check](code-and-check/SKILL.md) — Fix and verify code
 
 > Use code-and-check to fix CSV export. When there are no expenses, the file should still contain the column names.
 
@@ -51,7 +49,7 @@ Verified: The new test failed before the fix and passed afterward. All 18 export
 Not verified: I couldn’t test the download button without a running app.
 ```
 
-## [trace-and-verify](trace-and-verify/SKILL.md) — Check claims against primary sources
+## 3. [trace-and-verify](trace-and-verify/SKILL.md) — Check claims against primary sources
 
 > Use trace-and-verify to review this report. It says the new exporter is twice as fast. What did the authors measure, and has anyone else confirmed it?
 
@@ -63,7 +61,7 @@ The agent compares each claim with the original measurements, looks for independ
 
 If the agent can’t open a source, it marks the claim as unknown.
 
-## [readme-builder](readme-builder/SKILL.md) — Write or audit a README
+## 4. [readme-builder](readme-builder/SKILL.md) — Write or audit a README
 
 > Use readme-builder to audit this README. Try the quick start, flag unsupported claims, and suggest fixes. Leave the files unchanged.
 
