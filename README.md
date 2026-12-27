@@ -1,6 +1,6 @@
 # Coding Agent Skills
 
-Make your coding agent plan before it builds, prove a fix with a check, trace claims to their sources, and write a README from your repository.
+Four skills for Claude Code and Codex. Use them to plan a feature, test a fix, check a claim or write a README.
 
 I built these skills to bring practical methods from my work in AI evaluation to everyday development.
 
@@ -14,58 +14,31 @@ mkdir -p ~/.claude/skills
 cp -Ri coding-agent-skills/{plan-and-build,code-and-check,trace-and-verify,readme-builder} ~/.claude/skills/
 ```
 
-Start a new session in your project and try one of the prompts below.
+Start a new session in your project and try one of these prompts.
 
-## 1. [plan-and-build](plan-and-build/SKILL.md) — Plan and build a large change
+## 1. [`plan-and-build`](plan-and-build/SKILL.md)
 
-> Use plan-and-build to design a macOS app for tracking expenses offline. Show me how the app will store data and where each part of the code will live. Stop after writing PLAN.md.
+The agent breaks a feature into steps and saves them in PLAN.md. You review the plan once. The agent then builds, tests and records each step. Another agent can resume from the same file.
 
-The agent writes the architecture and an ordered checklist to `PLAN.md`. Each step has a check, such as reopening the app to confirm a saved expense is still there.
+“Use plan-and-build to let me export one month of expenses as a CSV. Show me the plan before you start coding.”
 
-After approval, the agent works through the checklist and logs each result.
+## 2. [`code-and-check`](code-and-check/SKILL.md)
 
-**Example entry**
+The agent reproduces a bug, fixes it and runs the same test again. It reports what passed, what failed and what it couldn’t check.
 
-```text
-- [x] 2. Read one day of orders | needs: 1 | check: totals match the sample
-  - 2026-12-24 | harness: Claude Code | model: claude-opus-5-6 | pytest: 14 passed
-```
+“Use code-and-check to fix a blank CSV when a month has no expenses. Keep the date and amount headers and add a regression test.”
 
-The agent pauses after three failed approaches or before an unplanned external or irreversible action.
+## 3. [`trace-and-verify`](trace-and-verify/SKILL.md)
 
-**Switching agents?** Ask another agent with the skill installed to continue from `PLAN.md`. It rechecks the last completed step and resumes at the first open one.
+The agent follows a claim back to its original source, checks what was measured and looks for independent results. You get source links and a more precise claim if the original goes too far.
 
-## 2. [code-and-check](code-and-check/SKILL.md) — Fix and verify code
+“Use trace-and-verify to check the claim in this report that CSV export is twice as fast. Which versions did they compare? Did they test more than one file size?”
 
-> Use code-and-check to fix CSV export. When there are no expenses, the file should still contain the column names.
+## 4. [`readme-builder`](readme-builder/SKILL.md)
 
-The agent checks existing behavior before editing. For bugs, it reproduces the failure and reruns the same check after the fix.
+The agent writes a README from the code and tests, or reviews an existing one. In an audit, it points out inaccurate instructions and suggests corrections without editing any files.
 
-**Example report**
-
-```text
-Changed: Empty CSV exports now include the column names.
-Verified: The new test failed before the fix and passed afterward. All 18 export tests passed.
-Not verified: I couldn’t test the download button without a running app.
-```
-
-## 3. [trace-and-verify](trace-and-verify/SKILL.md) — Check claims against primary sources
-
-> Use trace-and-verify to review this report. It says the new exporter is twice as fast. What did the authors measure, and has anyone else confirmed it?
-
-The agent compares each claim with the original measurements, looks for independent studies and links to the sources it checked.
-
-**Example finding**
-
-> Status: preliminary. The authors measured a 2× speedup on one file with a million rows and did not test smaller files. No independent repeat was found. Supported wording: “The new exporter was twice as fast on the authors’ million-row test.”
-
-If the agent can’t open a source, it marks the claim as unknown.
-
-## 4. [readme-builder](readme-builder/SKILL.md) — Write or audit a README
-
-> Use readme-builder to audit this README. Try the quick start, flag unsupported claims, and suggest fixes. Leave the files unchanged.
-
-The agent checks claims against the repository and ranks findings by impact. Each includes a location, evidence and a suggested fix. Audits leave files unchanged.
+“Use readme-builder to compare the CSV example in our README with the actual export. List any differences without editing files.”
 
 ## Limitations
 
