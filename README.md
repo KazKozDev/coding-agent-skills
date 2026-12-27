@@ -2,7 +2,9 @@
 
 Four skills for Claude Code and Codex. Use them to plan a feature, test a fix, check a claim or write a README.
 
-Drawing on my work in AI evaluation and [published research and benchmark results](RESEARCH.md), I tried to cut every unnecessary instruction, especially steps that duplicate or interfere with what the agent harness already does.
+As an AI Evaluation Engineer, I designed these skills around common agent failure modes, including incomplete tasks, unverified code changes, unsupported claims, and unnecessary context.
+
+I drew on [published research and benchmark results](RESEARCH.md) to trim instructions that duplicate or interfere with what the agent harness already does.
 
 ![Four skills in action — plan a CSV fix, run tests, check an Excel claim and document the output](assets/promo.gif)
 
