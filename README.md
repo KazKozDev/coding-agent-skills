@@ -48,6 +48,7 @@ The agent writes a README from the code and tests, or reviews an existing one. I
 
 <div align="center">
 
+[![Claude Skills](https://img.shields.io/badge/Claude%20Skills-333?style=flat-square&logo=claude&logoColor=D97757)](https://code.claude.com/docs/en/skills)
 ![License: MIT](https://img.shields.io/badge/License-MIT-333?style=flat-square)
 ![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-333?style=flat-square&logo=python&logoColor=fff)
 
