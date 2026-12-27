@@ -43,7 +43,6 @@ The agent writes a README from the code and tests, or reviews an existing one. I
 ## Limitations
 
 - Agents can skip steps. Check the reported commands and any gaps in verification.
-- These skills haven’t been benchmarked. The [research notes](RESEARCH.md) cover other methods.
 
 ---
 
