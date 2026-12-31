@@ -63,6 +63,6 @@ New here? Pick a [good first issue](https://github.com/KazKozDev/coding-agent-sk
 ![License: MIT](https://img.shields.io/badge/License-MIT-333?style=flat-square)
 ![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-333?style=flat-square&logo=python&logoColor=fff)
 
-[Issues](https://github.com/KazKozDev/coding-agent-skills/issues) · [LICENSE](LICENSE) · [Research notes](RESEARCH.md) · [Evaluation cases](readme-builder/evals/README.md) · [LinkedIn](https://www.linkedin.com/in/kazkozdev/)
+[LICENSE](LICENSE) · [Research notes](RESEARCH.md) · [Evaluation cases](readme-builder/evals/README.md) · [LinkedIn](https://www.linkedin.com/in/kazkozdev/)
 
 </div>
