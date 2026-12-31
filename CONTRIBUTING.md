@@ -17,7 +17,7 @@ python3 -m unittest discover -s readme-builder/tests -v
 python3 readme-builder/scripts/check_readme.py README.md --root .
 ```
 
-CI runs the same two commands on each pull request.
+CI runs both on each pull request. It runs the tests on Linux, Windows and macOS, with Python 3.9 and the newest stable version.
 
 ## What to include
 
