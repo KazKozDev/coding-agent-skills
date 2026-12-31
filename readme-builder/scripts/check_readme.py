@@ -36,6 +36,10 @@ REF_USE = re.compile(r"\[([^\[\]\n]+)\]\[([^\[\]\n]*)\]")
 ATTR = re.compile(r"<[a-z][^<>]*?\s(?:href|src)\s*=\s*(?:\"([^\"]*)\"|'([^']*)')", re.I)
 IMG_TAG = re.compile(r"<img\b[^>]*>", re.I)
 ANCHOR = re.compile(r"<[a-z][^<>]*?\s(?:id|name)\s*=\s*[\"']([^\"']+)[\"']", re.I)
+# An inline span cannot cross a blank line or a line that starts a comment.
+CODE = r"(?<!`)(?P<code>`+)(?!`)(?:(?!\n[ \t]*\n|\n {0,3}<!--).)+?(?<!`)(?P=code)(?!`)"
+CODE_SPAN = re.compile(CODE, re.S)
+COMMENT_OR_CODE = re.compile(r"<!--.*?-->|" + CODE, re.S)
 SCHEME = re.compile(r"^(?:[a-z][a-z0-9+.-]*:|//)", re.I)
 
 # Token patterns with length checks to avoid short placeholders.
@@ -86,8 +90,13 @@ def split_code(text):
 
 
 def strip_inline_code(text):
-    # An inline span cannot cross a blank line.
-    return re.sub(r"(?<!`)(`+)(?!`)((?:(?!\n[ \t]*\n).)+?)(?<!`)\1(?!`)", blank, text, flags=re.S)
+    return CODE_SPAN.sub(blank, text)
+
+
+def strip_comments(text):
+    """Blank HTML comments, but keep comment markers shown as inline code."""
+    # Whichever starts first wins, so code can hold markers and comments can hold backticks.
+    return COMMENT_OR_CODE.sub(lambda match: match[0] if match["code"] else blank(match), text)
 
 
 def slug(heading):
@@ -137,7 +146,7 @@ def read_document(path):
     # Exclude YAML front matter so its closing delimiter cannot become a heading.
     body = re.sub(r"\A---\n.*?\n---[ \t]*(?=\n|\Z)", blank, raw, flags=re.S)
     prose, blocks, unclosed = split_code(body)
-    prose = re.sub(r"<!--.*?-->", blank, prose, flags=re.S)
+    prose = strip_comments(prose)
     return raw, prose, blocks, unclosed
 
 
