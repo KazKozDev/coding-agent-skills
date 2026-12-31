@@ -6,7 +6,7 @@ I’m an applied AI and evaluation engineer. I designed these skills around comm
 
 The [research notes](RESEARCH.md) explain the studies behind `code-and-check` and their limits.
 
-![An animated asterisk plans the work, runs tests, checks a source and writes the docs](assets/promo.gif)
+![An animated asterisk plans the work, runs tests, checks a source and writes the docs](assets/skills-demo.gif)
 
 ## Install skills for Claude Code and Codex
 
