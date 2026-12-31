@@ -1,4 +1,4 @@
-# Coding Agent Skills
+# Simple Coding Agent Skills
 
 A collection of four agent skills for Claude Code and Codex, written in the SKILL.md format. Plan features, test code changes, verify claims against sources, and write READMEs.
 
