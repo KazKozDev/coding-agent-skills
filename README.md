@@ -1,10 +1,10 @@
 # Coding Agent Skills
 
+# Coding Agent Skills
+
 A collection of four agent skills for Claude Code and Codex, written in the SKILL.md format. Plan features, test code changes, verify claims against sources, and write READMEs.
 
-code-and-check draws on published studies and coding benchmarks, including SWE-bench. See the research notes for the results and their limits.
-
-The [research notes](RESEARCH.md) explain the studies behind `code-and-check` and their limits.
+`code-and-check` draws on published studies and coding benchmarks, including SWE-bench. See the [research notes](RESEARCH.md) for the results and their limits.
 
 ![An animated asterisk plans the work, runs tests, checks a source and writes the docs](assets/skills-demo.gif)
 
