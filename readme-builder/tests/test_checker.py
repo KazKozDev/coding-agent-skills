@@ -18,7 +18,7 @@ class CheckerTests(unittest.TestCase):
         (self.root / "README.md").write_text(text, encoding="utf-8")
         run = subprocess.run(
             [sys.executable, str(SCRIPT), "README.md", "--root", "."],
-            cwd=self.root, capture_output=True, text=True,
+            cwd=self.root, capture_output=True, text=True, timeout=10,
         )
         self.assertEqual(run.returncode, expected, run.stdout + run.stderr)
         return run.stdout
@@ -49,9 +49,17 @@ class CheckerTests(unittest.TestCase):
     def test_fence(self):
         self.check("# Demo\n```sh\nls", 1)
 
+    def test_nested_fence(self):
+        self.check("# Demo\n> - 1. ```md\n> [x](bad)\n> ```")
+
+    def test_repeated_markers_finish_quickly(self):
+        for marker in (" >", "  *", "  9)"):
+            with self.subTest(marker=marker):
+                self.check("# Demo\n" + marker * 5000 + " x")
+
     def test_redact(self):
-        secret = "ghp_" + "Z" * 36
-        self.assertNotIn(secret, self.check("# Demo\n" + secret, 1))
+        sample = "ghp_" + "Z" * 36
+        self.assertNotIn(sample, self.check("# Demo\n" + sample, 1))
 
     def test_empty_file(self):
         self.check("", 1)

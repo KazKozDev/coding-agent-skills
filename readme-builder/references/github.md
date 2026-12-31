@@ -37,7 +37,7 @@ Include a text description of the action shown in a GIF.
 
 ## Profiles
 
-A personal profile uses a public repository matching the username and a root README.md. An organization uses `profile/README.md` in its public `.github` repository. A members-only profile uses the same path in `.github-private`.
+A personal profile uses a public repository matching the username and a root README.md. An organization uses `profile/README.md` in its public `.github` repository. A members-only profile uses the same path in `.github-private`, which must have private visibility. Internal visibility does not work.
 
 ## Standard Readme
 
