@@ -2,11 +2,11 @@
 
 A collection of four agent skills for Claude Code and Codex, written in the SKILL.md format. Plan features, test code changes, verify claims against sources, and write READMEs.
 
-As an AI Evaluation Engineer, I designed these skills around common agent failure modes, including incomplete tasks, unverified code changes, unsupported claims, and unnecessary context.
+I’m an applied AI and evaluation engineer. I designed these skills around common agent failures: unfinished tasks, unverified code changes, unsupported claims, and unnecessary context.
 
 The [research notes](RESEARCH.md) explain the studies behind `code-and-check` and their limits.
 
-![Four skills in action — plan a CSV fix, run tests, check an Excel claim and document the output](assets/promo.gif)
+![An animated asterisk plans the work, runs tests, checks a source and writes the docs](assets/promo.gif)
 
 ## Install skills for Claude Code and Codex
 
