@@ -52,7 +52,10 @@ Write, improve and audit GitHub READMEs using repository code, tests and documen
 
 New here? Pick a [good first issue](https://github.com/KazKozDev/coding-agent-skills/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) or [share your results](https://github.com/KazKozDev/coding-agent-skills/issues/9). See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and checks.
 
+---
+
 <div align="center">
+
 
 [![Claude Skills](https://img.shields.io/badge/Claude%20Skills-333?style=flat-square&logo=claude&logoColor=D97757)](https://code.claude.com/docs/en/skills)
 ![License: MIT](https://img.shields.io/badge/License-MIT-333?style=flat-square)
