@@ -2,7 +2,7 @@
 
 A collection of four agent skills for Claude Code and Codex, written in the SKILL.md format. Plan features, test code changes, verify claims against sources, and write READMEs.
 
-I designed these skills around common agent failures: unfinished tasks, unverified code changes, unsupported claims, and unnecessary context.
+code-and-check draws on published studies and coding benchmarks, including SWE-bench. See the research notes for the results and their limits.
 
 The [research notes](RESEARCH.md) explain the studies behind `code-and-check` and their limits.
 
