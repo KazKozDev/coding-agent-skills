@@ -1,4 +1,4 @@
-# Simple Coding Agent Skills
+# Coding Agent Skills
 
 A collection of four agent skills for Claude Code and Codex, written in the SKILL.md format. Plan features, test code changes, verify claims against sources, and write READMEs.
 
@@ -56,7 +56,7 @@ New here? Pick a [good first issue](https://github.com/KazKozDev/coding-agent-sk
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-dark.svg">
-  <img src="assets/wordmark-light.svg" alt="Coding Agent Skills" width="360">
+  <img src="assets/wordmark-light.svg" alt="Coding Agent Skills" width="440">
 </picture>
 
 [![Claude Skills](https://img.shields.io/badge/Claude%20Skills-333?style=flat-square&logo=claude&logoColor=D97757)](https://code.claude.com/docs/en/skills)
