@@ -48,8 +48,6 @@ Write, improve and audit GitHub READMEs using repository code, tests and documen
 
 - Agents can skip steps. Check the reported commands and any gaps in verification.
 
----
-
 <div align="center">
 
 [![Claude Skills](https://img.shields.io/badge/Claude%20Skills-333?style=flat-square&logo=claude&logoColor=D97757)](https://code.claude.com/docs/en/skills)
