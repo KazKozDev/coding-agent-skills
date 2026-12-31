@@ -22,7 +22,8 @@ MAX_BYTES = 500 * 1024
 MAX_HINTS = 3
 MARKDOWN = {".md", ".markdown", ".mdown", ".mkd"}
 
-FENCE = re.compile(r"^(?:[ \t]*(?:>[ ]?|[-*+][ ]+|\d+[.)][ ]+))*[ \t]*(`{3,}|~{3,})(.*)$")
+# Whitespace is matched in one place per marker to avoid exponential backtracking.
+FENCE = re.compile(r"^[ \t]*(?:(?:>|[-*+][ ]|\d+[.)][ ])[ \t]*)*(`{3,}|~{3,})(.*)$")
 ATX = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*?))?(?:[ \t]+#+)?[ \t]*$")
 SETEXT = re.compile(r"^ {0,3}(=+|-{2,})[ \t]*$")
 HTML_HEADING = re.compile(r"<h([1-6])\b[^>]*>(.*?)</h\1\s*>", re.I | re.S)

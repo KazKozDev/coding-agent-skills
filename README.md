@@ -4,7 +4,7 @@ A collection of four agent skills for Claude Code and Codex, written in the SKIL
 
 As an AI Evaluation Engineer, I designed these skills around common agent failure modes, including incomplete tasks, unverified code changes, unsupported claims, and unnecessary context.
 
-I drew on [published research and benchmark results](RESEARCH.md) to remove instructions that duplicate or interfere with the agent harness.
+The [research notes](RESEARCH.md) explain the studies behind `code-and-check` and their limits.
 
 ![Four skills in action — plan a CSV fix, run tests, check an Excel claim and document the output](assets/promo.gif)
 
