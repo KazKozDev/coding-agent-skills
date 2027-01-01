@@ -37,6 +37,15 @@ class CheckerTests(unittest.TestCase):
     def test_missing_file(self):
         self.assertIn("lost.md", self.check("# Demo\n[link](lost.md)", 1))
 
+    def test_escaped_closing_bracket_is_not_a_link(self):
+        self.check("# Demo\n" + r"\[guide\](missing.md)")
+        self.check("# Demo\n" + r"[guide\\\](missing.md)")
+
+    def test_even_backslashes_leave_the_link_active(self):
+        result = self.check("# Demo\n" + r"\[guide\](ignored.md) [link\\](lost.md)", 1)
+        self.assertIn("lost.md", result)
+        self.assertNotIn("ignored.md", result)
+
     def test_duplicate_headings(self):
         self.check("# Demo\n[link](#step-1)\n## Step\nOne\n## Step\nTwo")
         self.check("# Demo\n[link](#step-2)\n## Step\nOne\n## Step\nTwo", 1)

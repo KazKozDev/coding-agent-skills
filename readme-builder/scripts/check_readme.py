@@ -254,6 +254,12 @@ def check(readme, root):
 
     own_anchors, cache = anchors(prose), {}
     for match in INLINE.finditer(clean):
+        # Paired backslashes escape each other. Only an odd run escapes the closing bracket.
+        start = match.start()
+        while start > 0 and clean[start - 1] == "\\":
+            start -= 1
+        if (match.start() - start) % 2:
+            continue
         check_target(match[1], line_of(match), readme, root, own_anchors, cache, report)
     for match in ATTR.finditer(clean):
         value = match[1] if match[1] is not None else match[2]
