@@ -61,6 +61,24 @@ class CheckerTests(unittest.TestCase):
     def test_nested_fence(self):
         self.check("# Demo\n> - 1. ```md\n> [x](bad)\n> ```")
 
+    def test_comment_markers_in_inline_code(self):
+        self.assertIn("lost.md", self.check(
+            "# Demo\nUse `<!--` to open, see [guide](lost.md), and `-->` to close.", 1))
+        self.assertIn("lost.md", self.check(
+            "# Demo\nWrite `<!-- note -->` in [this file](lost.md).", 1))
+
+    def test_real_comments_stay_hidden(self):
+        self.check("# Demo\n<!-- [old](lost.md) -->\nText")
+        self.check("# Demo\n<!-- `[old](lost.md) -->\nText <!-- [old](lost.md)` -->")
+
+    def test_backtick_in_comment_does_not_hide_text(self):
+        for text in ("<!-- a ` b --> [guide](lost.md) <!-- c ` d -->",
+                     "A stray ` mark\n<!-- c ` d [old](old.md) -->\n[guide](lost.md)"):
+            with self.subTest(text=text):
+                result = self.check("# Demo\n" + text, 1)
+                self.assertIn("lost.md", result)
+                self.assertNotIn("old.md", result)
+
     def test_repeated_markers_finish_quickly(self):
         for marker in (" >", "  *", "  9)"):
             with self.subTest(marker=marker):
