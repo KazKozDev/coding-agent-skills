@@ -33,7 +33,9 @@ INLINE = re.compile(r"\]\(\s*" + DEST + TITLE + r"\s*\)")
 IMAGE = re.compile(r"!\[([^\]]*)\](?=\(|\[)")
 REF_DEF = re.compile(r"^ {0,3}\[([^\]^][^\]]*)\]:[ \t]*(<[^>\n]*>|\S+)", re.M)
 REF_USE = re.compile(r"\[([^\[\]\n]+)\]\[([^\[\]\n]*)\]")
-ATTR = re.compile(r"<[a-z][^<>]*?\s(?:href|src)\s*=\s*(?:\"([^\"]*)\"|'([^']*)')", re.I)
+HTML_TAG = re.compile(r"""<[a-z](?:[^<>"']|"[^"]*"|'[^']*')*>""", re.I)
+ATTR = re.compile(r"""\s([^\s"'<>/=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
+SRCSET_URL = re.compile(r"[^,\s]\S*")
 IMG_TAG = re.compile(r"<img\b[^>]*>", re.I)
 ANCHOR = re.compile(r"<[a-z][^<>]*?\s(?:id|name)\s*=\s*[\"']([^\"']+)[\"']", re.I)
 # An inline span cannot cross a blank line or a line that starts a comment.
@@ -191,6 +193,21 @@ def siblings(path):
         return []
 
 
+def srcset_urls(value):
+    """Yield candidate URLs without their width or density descriptors."""
+    pos = 0
+    while match := SRCSET_URL.search(value, pos):
+        # Internal commas belong to the URL, including those in data URLs.
+        url = match[0]
+        yield url.rstrip(",")
+        pos = match.end()
+        if not url.endswith(","):
+            comma = value.find(",", pos)
+            if comma == -1:
+                break
+            pos = comma + 1
+
+
 def check_target(target, line, readme, root, own_anchors, cache, report):
     target = target.strip().strip("<>").replace("&amp;", "&")
     if not target:
@@ -270,9 +287,16 @@ def check(readme, root):
         if (match.start() - start) % 2:
             continue
         check_target(match[1], line_of(match), readme, root, own_anchors, cache, report)
-    for match in ATTR.finditer(clean):
-        value = match[1] if match[1] is not None else match[2]
-        check_target(value, line_of(match), readme, root, own_anchors, cache, report)
+    for tag in HTML_TAG.finditer(clean):
+        for attr in ATTR.finditer(tag[0]):
+            name = attr[1].lower()
+            if name not in {"href", "src", "srcset"}:
+                continue
+            value = attr[2] if attr[2] is not None else attr[3]
+            targets = srcset_urls(value) if name == "srcset" else (value,)
+            line = line_of(tag)
+            for target in targets:
+                check_target(target, line, readme, root, own_anchors, cache, report)
     defined = set()
     for match in REF_DEF.finditer(clean):
         defined.add(" ".join(match[1].lower().split()))

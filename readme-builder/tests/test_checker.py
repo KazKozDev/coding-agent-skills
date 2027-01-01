@@ -46,6 +46,31 @@ class CheckerTests(unittest.TestCase):
         self.assertIn("lost.md", result)
         self.assertNotIn("ignored.md", result)
 
+    def test_picture_missing_srcset(self):
+        result = self.check('# Demo\n\n<picture>\n'
+                            '  <source media="(prefers-color-scheme: dark)" srcset="missing.png">\n'
+                            '  <img src="https://example.org/light.png" alt="Demo">\n'
+                            '</picture>', 1)
+        self.assertIn("README.md:4: ERROR: File not found: missing.png", result)
+
+    def test_srcset_and_fallback(self):
+        for attrs in ("src='fallback.png' SRCSET='small.png 1x, large.png 2x'",
+                      "srcset='small.png 320w,large.png 640w' src='fallback.png'"):
+            with self.subTest(attrs=attrs):
+                result = self.check(f'# Demo\n<img {attrs} alt="Demo">', 1)
+                for path in ("small.png", "large.png", "fallback.png"):
+                    self.assertIn(f"File not found: {path}\n", result)
+                self.assertIn("Errors: 3", result)
+
+    def test_srcset_commas_and_external_urls(self):
+        (self.root / "a,b.png").touch()
+        self.check('# Demo\n<img alt="Demo" srcset="a,b.png, data:image/png;base64,AAAA 2x, '
+                   'https://example.org/large.png 3x">')
+
+    def test_srcset_in_text_is_ignored(self):
+        self.check("# Demo\n`<source srcset='missing.png'>`\n"
+                   "<a title=\"Example srcset='missing.png'\" href=\"#demo\">Demo</a>")
+
     def test_duplicate_headings(self):
         self.check("# Demo\n[link](#step-1)\n## Step\nOne\n## Step\nTwo")
         self.check("# Demo\n[link](#step-2)\n## Step\nOne\n## Step\nTwo", 1)
