@@ -71,16 +71,53 @@ def blank(match):
 def split_code(text):
     """Return prose, fenced blocks and any unclosed fence location."""
     out, blocks, current = [], [], None
-    for number, line in enumerate(text.split("\n"), 1):
+    lines = text.split("\n")
+    in_indented_code = False
+    previous_nonblank = ""
+    previous_line_blank = True
+
+    for number, line in enumerate(lines, 1):
         match = FENCE.match(line)
+
         if current is None:
             if match and not (match[1][0] == "`" and "`" in match[2]):
                 info = match[2].split()
                 current = (number, match[1], info[0].lower() if info else "", [])
                 out.append("")
+                in_indented_code = False
+                continue
+
+            nested_list = (
+                re.match(r"^ {4,}(?:[-*+]|\d+[.)])[ \t]+", line)
+                and re.match(r"^ *[-*+]|^ *\d+[.)]", previous_nonblank)
+            )
+
+            if in_indented_code:
+                if not line.strip() or (line.startswith(("    ", "\t")) and not nested_list):
+                    out.append("")
+                    if line.strip():
+                        previous_nonblank = line
+
+                    previous_line_blank = not line.strip()
+                    continue
+                in_indented_code = False
+
+            if (
+                line.startswith(("    ", "\t"))
+                and previous_line_blank
+                and not nested_list
+            ):
+                in_indented_code = True
+                out.append("")
             else:
                 out.append(line)
+
+            if line.strip():
+                previous_nonblank = line
+
+            previous_line_blank = not line.strip()
             continue
+
         mark = current[1]
         if match and match[1][0] == mark[0] and len(match[1]) >= len(mark) and not match[2].strip():
             blocks.append((current[0], current[2], current[3]))
@@ -88,6 +125,7 @@ def split_code(text):
         else:
             current[3].append(line)
         out.append("")
+
     return "\n".join(out), blocks, current[0] if current else None
 
 

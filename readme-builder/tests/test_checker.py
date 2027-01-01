@@ -118,3 +118,34 @@ class CheckerTests(unittest.TestCase):
 
     def test_alt(self):
         self.assertIn("alt", self.check("# Demo\n![](https://example.org/img.png)"))
+
+    def test_indented_code_block_ignores_links(self):
+        self.check(
+            "# Demo\n\n"
+            "Example:\n\n"
+            "    [guide](missing.md)"
+        )
+
+    def test_links_inside_nested_lists_are_still_checked(self):
+        self.check(
+            "# Demo\n\n"
+            "- Parent item\n"
+            "    - [guide](missing.md)",
+            1
+        )
+
+    def test_links_inside_ordered_nested_lists_are_still_checked(self):
+        self.check(
+            "# Demo\n\n"
+            "1. Parent item\n"
+            "    1. [guide](missing.md)",
+            1,
+        )
+
+    def test_indented_paragraph_continuation_is_checked(self):
+        self.check(
+            "# Demo\n\n"
+            "This is a paragraph.\n"
+            "    [guide](missing.md)",
+            1,
+        )
